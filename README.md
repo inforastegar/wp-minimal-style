@@ -5,7 +5,7 @@
 ![Version](https://img.shields.io/badge/Version-2.3.0-2563eb?style=flat-square)
 ![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-0f172a?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-7c3aed?style=flat-square)
-![License](https://img.shields.io/badge/License-GPLv2%2B-059669?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20External%20CDN-ea580c?style=flat-square)
 
 بازطراحی کامل، مینیمال و یکپارچه **پیشخوان وردپرس**، **ووکامرس**، **صفحه ورود/ثبت‌نام** و **نوار ابزار فرانت‌اند** — مجهز به ۵ پالت رنگی، حالت تاریک و روشن بدون پرش (Zero-FOUC)، مجموعه کامل امنیت احراز هویت و کپچای تصویری SVG بدون وابستگی، مدیریت Drag & Drop منوهای سایدبار، فونت محلی وزیرمتن و موتور تقویم شمسی (جلالی).
@@ -263,6 +263,6 @@ add_filter( 'wms_disposable_email_domains', function ( $domains ) {
 
 ## مجوز (License)
 
-این پروژه تحت مجوز **GPLv2 or later** منتشر شده است.
+این پروژه تحت مجوز **[MIT License](LICENSE)** منتشر شده است.
 
 </div>

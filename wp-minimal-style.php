@@ -7,7 +7,8 @@
  * Requires PHP:      7.4
  * Author:            استایل مینیمال وردپرس
  * Text Domain:       wp-minimal-style
- * License:           GPLv2 or later
+ * License:           MIT
+ * License URI:       https://opensource.org/licenses/MIT
  */
 
 defined( 'ABSPATH' ) || exit;
