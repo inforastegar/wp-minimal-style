@@ -1,0 +1,72 @@
+/* استایل مینیمال وردپرس (wp-minimal-style) — Local Self-Hosted Vazirmatn Fonts (Zero External CDN) */
+
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/Vazirmatn-Medium.woff2") format("woff2");
+	font-weight: 100 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/Vazirmatn-Bold.woff2") format("woff2");
+	font-weight: 600 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/Vazirmatn-Black.woff2") format("woff2");
+	font-weight: 800 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Global WordPress Admin, Login & Admin Bar Typography */
+body.wp-admin,
+body.login,
+#wpadminbar,
+#wpadminbar a,
+#wpadminbar span,
+#wpadminbar input,
+#wpadminbar button,
+#adminmenu,
+#wpcontent,
+#wpfooter {
+	font-family: "Vazirmatn", Tahoma, sans-serif;
+	font-feature-settings: "ss01";
+	-webkit-font-smoothing: antialiased;
+}
+
+body.wp-admin input,
+body.wp-admin select,
+body.wp-admin textarea,
+body.wp-admin button,
+body.wp-admin h1, body.wp-admin h2, body.wp-admin h3, body.wp-admin h4, body.wp-admin h5, body.wp-admin h6,
+body.login input,
+body.login select,
+body.login textarea,
+body.login button,
+body.login h1, body.login h2, body.login h3 {
+	font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* Strictly preserve WordPress Dashicons, TinyMCE & icon fonts so icons never break */
+.dashicons,
+.dashicons-before::before,
+.wp-menu-image::before,
+.ab-icon,
+.ab-icon::before,
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before,
+#wpadminbar #adminbarsearch::before,
+.wp-admin .dashicons,
+.wp-admin [class*="dashicons-"]::before {
+	font-family: dashicons !important;
+	font-feature-settings: normal !important;
+}
+.mce-ico { font-family: tinymce, Arial, sans-serif !important; }
+code, pre, kbd, samp, .code, .CodeMirror {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-feature-settings: normal;
+}

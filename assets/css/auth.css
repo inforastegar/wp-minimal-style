@@ -1,0 +1,498 @@
+/* استایل مینیمال وردپرس (wp-minimal-style) — Minimal Auth Design System (Login, Register, Lost Password, Reset) */
+
+body.login.wms-auth {
+	--p-50: var(--wms-p-50, #eff6ff); --p-100: var(--wms-p-100, #dbeafe); --p-200: var(--wms-p-200, #bfdbfe); --p-300: var(--wms-p-300, #93c5fd);
+	--p-400: var(--wms-p-400, #60a5fa); --p-500: var(--wms-p-500, #3b82f6); --p-600: var(--wms-p-600, #2563eb); --p-700: var(--wms-p-700, #1d4ed8); --p-800: var(--wms-p-800, #1e40af); --p-900: var(--wms-p-900, #1e3a8a);
+	--p-500-rgb: var(--wms-p-500-rgb, 59, 130, 246); --p-600-rgb: var(--wms-p-600-rgb, 37, 99, 235); --p-900-rgb: var(--wms-p-900-rgb, 30, 58, 138);
+	--s-50: #f8fafc; --s-100: #f1f5f9; --s-200: #e2e8f0; --s-300: #cbd5e1;
+	--s-400: #94a3b8; --s-500: #64748b; --s-600: #475569; --s-700: #334155; --s-800: #1e293b; --s-900: #0f172a;
+	--ok-50: #ecfdf5; --ok-200: #a7f3d0; --ok-700: #047857;
+	--warn-50: #fffbeb; --warn-200: #fde68a; --warn-700: #b45309;
+	--err-50: #fff1f2; --err-200: #fecdd3; --err-600: #e11d48; --err-700: #be123c;
+	--info-50: #f0f9ff; --info-200: #bae6fd; --info-700: #0369a1;
+	background: var(--s-50) !important;
+	color: var(--s-900);
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 28px 16px 36px;
+	margin: 0;
+	position: relative;
+	overflow-x: clip;
+	box-sizing: border-box;
+	direction: rtl;
+}
+
+body.login.wms-auth *,
+body.login.wms-auth *::before,
+body.login.wms-auth *::after { box-sizing: border-box; }
+
+.wms-auth-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.wms-auth-glow {
+	position: absolute; top: -180px; left: 50%; width: min(780px, 180vw); height: 380px;
+	transform: translateX(-50%); border-radius: 9999px;
+	background: radial-gradient(ellipse at center, rgba(var(--p-500-rgb), .24) 0%, rgba(var(--p-500-rgb), .08) 46%, rgba(var(--p-500-rgb), 0) 74%);
+	filter: blur(28px);
+}
+.wms-auth-glow--b {
+	top: auto; bottom: -220px; width: min(640px, 160vw); height: 320px;
+	background: radial-gradient(ellipse at center, rgba(148, 163, 184, .16) 0%, rgba(148, 163, 184, 0) 72%);
+}
+
+body.login.wms-auth #login {
+	position: relative; z-index: 2; width: 100%; max-width: 440px; padding: 0; margin: 0 auto;
+	animation: wms-auth-in .38s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes wms-auth-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+body.login.wms-auth #login h1 { margin: 0 0 20px; text-align: center; }
+body.login.wms-auth #login h1 a {
+	background-image: none !important; width: auto !important; height: auto !important;
+	text-indent: 0 !important; overflow: visible !important; display: inline-flex !important;
+	flex-direction: column; align-items: center; gap: 8px; text-decoration: none;
+	color: var(--s-900); margin: 0 auto; box-shadow: none !important; outline: none;
+}
+body.login.wms-auth #login h1 a:focus-visible { outline: 2px solid var(--p-500); outline-offset: 6px; border-radius: 16px; }
+
+.wms-brand-emblem {
+	width: 56px; height: 56px; border-radius: 18px; display: inline-grid; place-items: center;
+	background: linear-gradient(135deg, var(--p-500) 0%, var(--p-600) 100%);
+	color: #fff; font-size: 24px; font-weight: 900;
+	box-shadow: 0 12px 28px -8px rgba(var(--p-600-rgb), .45), inset 0 1px 0 rgba(255, 255, 255, .28);
+	overflow: hidden; transition: transform .18s ease, box-shadow .18s ease;
+}
+.wms-brand-emblem.is-img { background: #fff; border: 1px solid var(--s-200); padding: 8px; box-shadow: 0 12px 28px -10px rgba(15, 23, 42, .16); }
+.wms-brand-emblem.is-img img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
+body.login.wms-auth #login h1 a:hover .wms-brand-emblem { transform: translateY(-2px); box-shadow: 0 16px 32px -8px rgba(var(--p-600-rgb), .52); }
+.wms-brand-name { font-size: 20px; font-weight: 900; letter-spacing: -.015em; color: var(--s-900); line-height: 1.3; }
+.wms-brand-sub { font-size: 12.5px; font-weight: 500; color: var(--s-500); line-height: 1.4; }
+
+.wms-auth-card {
+	background: rgba(255, 255, 255, .94); border: 1px solid var(--s-200); border-radius: 24px;
+	padding: 26px 26px 24px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 20px 50px -24px rgba(15, 23, 42, .18);
+	-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+	transition: transform .28s ease, opacity .28s ease;
+}
+body.login.wms-auth.is-submitting .wms-auth-card { transform: scale(.985); opacity: .65; }
+
+.wms-auth-head { margin-bottom: 18px; }
+.wms-auth-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: var(--s-100); padding: 4px; border-radius: 13px; margin-bottom: 18px; }
+.wms-auth-tabs.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wms-auth-tab {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 10px;
+	border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--s-500); text-decoration: none;
+	transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.wms-auth-tab:hover { color: var(--s-800); background: rgba(255, 255, 255, .55); }
+.wms-auth-tab.is-active,
+.wms-auth-tab.is-active:hover { background: #fff; color: var(--p-700); font-weight: 700; box-shadow: 0 1px 3px rgba(15, 23, 42, .09); }
+.wms-auth-title { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: var(--s-900); line-height: 1.45; }
+.wms-auth-desc { margin: 0; font-size: 13px; color: var(--s-500); line-height: 1.7; }
+
+body.login.wms-auth #login form { margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; overflow: visible; }
+body.login.wms-auth #login form p,
+body.login.wms-auth #login form .user-pass-wrap { margin: 0 0 14px; }
+body.login.wms-auth #login form label { display: block; font-size: 12.5px; font-weight: 600; color: var(--s-700); margin-bottom: 6px; line-height: 1.5; }
+
+body.login.wms-auth #login form input[type="text"],
+body.login.wms-auth #login form input[type="email"],
+body.login.wms-auth #login form input[type="password"] {
+	width: 100% !important; min-height: 46px; padding: 9px 14px; margin: 0 !important;
+	border: 1px solid var(--s-300) !important; border-radius: 12px !important;
+	background: #fff !important; color: var(--s-900) !important;
+	font-size: 14.5px !important; line-height: 1.5; box-shadow: none !important;
+	transition: border-color .15s, box-shadow .15s;
+}
+body.login.wms-auth #login form input[type="text"]:hover,
+body.login.wms-auth #login form input[type="email"]:hover,
+body.login.wms-auth #login form input[type="password"]:hover { border-color: var(--s-400) !important; }
+body.login.wms-auth #login form input[type="text"]:focus,
+body.login.wms-auth #login form input[type="email"]:focus,
+body.login.wms-auth #login form input[type="password"]:focus {
+	border-color: var(--p-500) !important; box-shadow: 0 0 0 3px rgba(var(--p-500-rgb), .16) !important; outline: none !important;
+}
+body.login.wms-auth #login #user_login,
+body.login.wms-auth #login #user_email,
+body.login.wms-auth #login #user_pass,
+body.login.wms-auth #login #pass1,
+body.login.wms-auth #login #pass2 { direction: ltr; text-align: left; }
+
+body.login.wms-auth .wp-pwd { position: relative; }
+body.login.wms-auth .wp-pwd input { padding-left: 14px !important; padding-right: 46px !important; }
+body.login.wms-auth .wp-pwd .wp-hide-pw {
+	position: absolute; right: 5px; left: auto !important; top: 50% !important; transform: translateY(-50%);
+	width: 36px; height: 36px; min-height: 36px; border: 0 !important; border-radius: 9px !important;
+	background: transparent !important; color: var(--s-500) !important; box-shadow: none !important;
+	display: inline-grid; place-items: center; cursor: pointer; transition: background-color .15s, color .15s;
+}
+body.login.wms-auth .wp-pwd .wp-hide-pw:hover { background: var(--s-100) !important; color: var(--p-600) !important; }
+body.login.wms-auth .wp-pwd .wp-hide-pw:focus-visible { outline: 2px solid var(--p-500); outline-offset: 1px; }
+
+body.login.wms-auth .forgetmenot { float: none !important; margin: 4px 0 18px !important; }
+body.login.wms-auth .forgetmenot label {
+	display: inline-flex !important; align-items: center; gap: 9px;
+	font-size: 13px !important; font-weight: 500 !important; color: var(--s-600) !important; cursor: pointer; margin: 0 !important;
+}
+body.login.wms-auth input[type="checkbox"] {
+	-webkit-appearance: none !important; appearance: none !important;
+	width: 20px !important; height: 20px !important; min-width: 20px !important; margin: 0 !important; padding: 0 !important;
+	border: 1.5px solid #747c89 !important; border-radius: 6px !important;
+	background-color: #fff !important; background-repeat: no-repeat !important; background-position: center !important; background-image: none !important;
+	box-shadow: none !important; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+body.login.wms-auth input[type="checkbox"]::before { content: none !important; display: none !important; }
+body.login.wms-auth input[type="checkbox"]:hover { border-color: var(--p-500) !important; }
+body.login.wms-auth input[type="checkbox"]:checked {
+	border-color: var(--p-600) !important; background-color: var(--p-600) !important; background-size: 14px !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+body.login.wms-auth #login p.submit { float: none !important; margin: 6px 0 0 !important; }
+body.login.wms-auth #login .button-primary,
+body.login.wms-auth #login input[type="submit"] {
+	float: none !important; width: 100% !important; min-height: 48px !important; padding: 0 20px !important;
+	border: 1px solid var(--p-600) !important; border-radius: 12px !important; background: var(--p-600) !important; color: #fff !important;
+	font-size: 15px !important; font-weight: 700 !important; text-shadow: none !important;
+	box-shadow: 0 2px 6px rgba(var(--p-600-rgb), .25) !important; cursor: pointer;
+	transition: background-color .15s, border-color .15s, box-shadow .15s, transform .12s;
+}
+body.login.wms-auth #login .button-primary:hover,
+body.login.wms-auth #login input[type="submit"]:hover {
+	background: var(--p-700) !important; border-color: var(--p-700) !important; color: #fff !important;
+	box-shadow: 0 8px 18px -6px rgba(var(--p-600-rgb), .48) !important;
+}
+body.login.wms-auth #login .button-primary:active,
+body.login.wms-auth #login input[type="submit"]:active { background: var(--p-800) !important; transform: translateY(1px); }
+body.login.wms-auth #login .button-primary:focus-visible { outline: 2px solid var(--p-500) !important; outline-offset: 2px !important; }
+
+body.login.wms-auth #login .button:not(.button-primary):not(.wp-hide-pw) {
+	border: 1px solid var(--s-300) !important; background: #fff !important; color: var(--s-700) !important;
+	border-radius: 10px !important; min-height: 36px; padding: 0 12px !important;
+	font-size: 12.5px !important; font-weight: 600 !important; box-shadow: none !important;
+}
+body.login.wms-auth #login .button:not(.button-primary):not(.wp-hide-pw):hover { background: var(--s-100) !important; border-color: var(--s-400) !important; color: var(--s-900) !important; }
+
+body.login.wms-auth .message,
+body.login.wms-auth .notice,
+body.login.wms-auth #login_error {
+	margin: 0 0 16px !important; padding: 11px 14px !important; border-radius: 12px !important;
+	border: 1px solid var(--info-200) !important; border-inline-start: 3.5px solid var(--p-500) !important;
+	background: var(--p-50) !important; color: var(--p-800) !important; box-shadow: none !important;
+	font-size: 13px !important; line-height: 1.75;
+}
+body.login.wms-auth #login_error,
+body.login.wms-auth .notice-error { border-color: var(--err-200) !important; border-inline-start-color: var(--err-600) !important; background: var(--err-50) !important; color: var(--err-700) !important; }
+body.login.wms-auth .notice-success,
+body.login.wms-auth .message.success { border-color: var(--ok-200) !important; border-inline-start-color: #059669 !important; background: var(--ok-50) !important; color: var(--ok-700) !important; }
+body.login.wms-auth #login_error a,
+body.login.wms-auth .message a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+body.login.wms-auth #pass-strength-result { border-radius: 10px !important; margin: 8px 0 12px !important; font-size: 12px !important; font-weight: 600 !important; }
+body.login.wms-auth .indicator-hint,
+body.login.wms-auth #reg_passmail { font-size: 12px; color: var(--s-500); line-height: 1.7; margin: 8px 0 14px !important; }
+
+/* ================= Numeric Image CAPTCHA Widget (Exact Match for Login, Register, Lost Password & WooCommerce) ================= */
+.wms-captcha-field {
+	margin: 0 0 16px !important;
+	padding: 0;
+	direction: rtl;
+	text-align: right;
+	font-family: "Vazirmatn", Tahoma, sans-serif;
+	font-feature-settings: "ss01";
+}
+.wms-captcha-field *,
+.wms-captcha-field *::before,
+.wms-captcha-field *::after { box-sizing: border-box; }
+
+body.login.wms-auth #login form label.wms-captcha__label,
+.wms-captcha__label {
+	display: block;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--s-700, #334155);
+	margin: 0 0 6px;
+	line-height: 1.5;
+}
+.wms-captcha__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 8px;
+}
+.wms-captcha__imgbox {
+	display: grid;
+	place-items: center;
+	height: 48px;
+	width: 150px;
+	flex: 0 0 150px;
+	overflow: hidden;
+	border-radius: 12px;
+	border: 1px solid var(--s-200, #e2e8f0);
+	background: #ffffff;
+}
+.wms-captcha__img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.wms-captcha__spinner {
+	width: 20px;
+	height: 20px;
+	border: 2.2px solid #cbd5e1;
+	border-top-color: var(--p-600, #2563eb);
+	border-radius: 9999px;
+	animation: wms-cap-spin .7s linear infinite;
+}
+@keyframes wms-cap-spin { to { transform: rotate(360deg); } }
+
+.wms-captcha__refresh {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 48px;
+	flex: 0 0 44px;
+	border-radius: 12px;
+	border: 1px solid var(--s-200, #e2e8f0);
+	background: #ffffff;
+	color: var(--s-500, #64748b);
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	box-shadow: none;
+	touch-action: manipulation;
+	transition: background-color .15s, border-color .15s, color .15s, transform .12s;
+}
+.wms-captcha__refresh:hover {
+	background: var(--s-50, #f8fafc);
+	border-color: var(--s-300, #cbd5e1);
+	color: var(--s-800, #1e293b);
+}
+.wms-captcha__refresh:active { transform: scale(.95); }
+.wms-captcha__refresh:focus-visible { outline: 2px solid var(--p-500, #3b82f6); outline-offset: 2px; }
+.wms-captcha__refresh:disabled { opacity: .65; cursor: wait; }
+.wms-captcha-field.is-loading .wms-captcha__refresh svg { animation: wms-cap-spin .75s linear infinite; }
+
+body.login.wms-auth #login form input[type="text"].wms-captcha__input,
+.wms-captcha-field input.wms-captcha__input {
+	width: auto !important;
+	min-width: 120px !important;
+	flex: 1 1 120px !important;
+	height: 48px !important;
+	min-height: 48px !important;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--s-300, #cbd5e1) !important;
+	border-radius: 12px !important;
+	background: #ffffff !important;
+	color: var(--s-900, #0f172a) !important;
+	text-align: center !important;
+	font-family: "Vazirmatn", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.4em !important;
+	text-indent: 0.4em;
+	line-height: 46px !important;
+	font-variant-numeric: tabular-nums;
+	box-shadow: none !important;
+	transition: border-color .15s, box-shadow .15s;
+}
+body.login.wms-auth #login form input[type="text"].wms-captcha__input:hover,
+.wms-captcha-field input.wms-captcha__input:hover {
+	border-color: var(--s-400, #94a3b8) !important;
+}
+body.login.wms-auth #login form input[type="text"].wms-captcha__input:focus,
+.wms-captcha-field input.wms-captcha__input:focus {
+	border-color: var(--p-500, #3b82f6) !important;
+	box-shadow: 0 0 0 3px rgba(var(--p-500-rgb, 59, 130, 246), .16) !important;
+	outline: none !important;
+}
+body.login.wms-auth #login form .wms-captcha-field.is-error input[type="text"].wms-captcha__input,
+.wms-captcha-field.is-error input.wms-captcha__input {
+	border-color: var(--err-600, #e11d48) !important;
+}
+.wms-captcha__err {
+	margin-top: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--err-600, #e11d48);
+	line-height: 1.5;
+}
+.wms-captcha__err[hidden] { display: none !important; }
+.wms-captcha__help {
+	margin-top: 6px;
+	font-size: 12px;
+	color: var(--s-500, #64748b);
+	line-height: 1.5;
+}
+
+body.login.wms-auth #nav,
+body.login.wms-auth #backtoblog,
+body.login.wms-auth .privacy-policy-page-link,
+body.login.wms-auth .language-switcher { display: none !important; }
+
+/* Smooth Animated Redirect Overlay */
+.wms-login-overlay {
+	position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px;
+	background: rgba(248, 250, 252, .78); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+	opacity: 0; transition: opacity .26s cubic-bezier(.16, 1, .3, 1);
+}
+.wms-login-overlay[hidden] { display: none !important; }
+.wms-login-overlay.is-visible { opacity: 1; }
+.wms-login-overlay__card {
+	width: min(360px, 100%); background: rgba(255, 255, 255, .96); border: 1px solid var(--s-200);
+	border-radius: 24px; padding: 32px 24px; box-shadow: 0 24px 54px -20px rgba(15, 23, 42, .22);
+	display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+	transform: translateY(10px) scale(.96); transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+.wms-login-overlay.is-visible .wms-login-overlay__card { transform: translateY(0) scale(1); }
+.wms-login-overlay__card strong { font-size: 15.5px; font-weight: 800; color: var(--s-900); }
+.wms-login-overlay__card > span { font-size: 13px; color: var(--s-500); line-height: 1.6; }
+
+.wms-orb { position: relative; width: 72px; height: 72px; display: inline-grid; place-items: center; }
+.wms-orb__aura {
+	position: absolute; inset: 6px; border-radius: 9999px;
+	background: radial-gradient(circle, rgba(var(--p-500-rgb), .26) 0%, rgba(var(--p-500-rgb), 0) 70%);
+	animation: wms-aura 1.8s ease-in-out infinite;
+}
+.wms-orb__rings { width: 72px; height: 72px; position: relative; z-index: 1; }
+.wms-orb__bg { stroke: rgba(226, 232, 240, .9); }
+.wms-orb__a { stroke: var(--p-600); stroke-dasharray: 46 120; transform-origin: 32px 32px; animation: wms-cw 1.1s cubic-bezier(.55, .15, .45, .85) infinite; }
+.wms-orb__b { stroke: var(--p-400); stroke-dasharray: 28 96; transform-origin: 32px 32px; animation: wms-ccw 1.7s linear infinite; }
+.wms-orb__bars { position: absolute; z-index: 2; display: inline-flex; align-items: flex-end; gap: 3.5px; height: 18px; }
+.wms-orb__bars i { display: block; width: 4px; height: 100%; border-radius: 9999px; background: var(--p-600); transform-origin: bottom; animation: wms-wave 1s ease-in-out infinite; }
+.wms-orb__bars i:nth-child(1) { animation-delay: 0s; background: var(--p-500); }
+.wms-orb__bars i:nth-child(2) { animation-delay: .15s; background: var(--p-600); }
+.wms-orb__bars i:nth-child(3) { animation-delay: .3s; background: var(--p-400); }
+.wms-orb__track { width: 82%; height: 4px; border-radius: 9999px; background: var(--s-200); overflow: hidden; position: relative; margin-top: 4px; }
+.wms-orb__track span { position: absolute; inset: 0 auto 0 0; width: 42%; border-radius: 9999px; background: linear-gradient(90deg, var(--p-400), var(--p-600), var(--p-400)); animation: wms-sweep 1.2s ease-in-out infinite; }
+
+@keyframes wms-cw { to { transform: rotate(360deg); } }
+@keyframes wms-ccw { to { transform: rotate(-360deg); } }
+@keyframes wms-aura { 0%, 100% { transform: scale(.88); opacity: .65; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes wms-wave { 0%, 100% { transform: scaleY(.38); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes wms-sweep { 0% { transform: translateX(290%); } 100% { transform: translateX(-110%); } }
+
+@media (max-width: 480px) {
+	body.login.wms-auth { padding: 18px 12px 28px; }
+	.wms-auth-card { padding: 20px 16px 18px; border-radius: 20px; }
+	.wms-brand-emblem { width: 48px; height: 48px; border-radius: 15px; }
+	.wms-brand-name { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.login.wms-auth #login,
+	.wms-orb__a, .wms-orb__b, .wms-orb__aura, .wms-orb__bars i, .wms-orb__track span,
+	.wms-theme-btn__ico { animation: none !important; transition: none !important; }
+	.wms-orb__track span { width: 65%; }
+}
+
+/* Floating Dark/Light Toggle on Auth Page */
+.wms-auth-theme-btn {
+	position: fixed; top: 16px; left: 16px; z-index: 20; width: 40px; height: 40px;
+	display: inline-grid; place-items: center; border: 1px solid var(--s-200); border-radius: 12px;
+	background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+	color: var(--s-600); padding: 0; cursor: pointer; overflow: hidden;
+	box-shadow: 0 2px 8px -3px rgba(15, 23, 42, .12);
+	transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .14s ease;
+}
+.wms-auth-theme-btn:hover { background: var(--p-50); border-color: var(--p-300); color: var(--p-600); }
+.wms-auth-theme-btn:active { transform: scale(.94); }
+.wms-auth-theme-btn:focus-visible { outline: 2px solid var(--p-500); outline-offset: 2px; }
+.wms-auth-theme-btn .wms-theme-btn__ico {
+	position: absolute; inset: 0; display: inline-grid; place-items: center;
+	transition: opacity .22s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.wms-auth-theme-btn .wms-theme-btn__moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.wms-auth-theme-btn .wms-theme-btn__sun { opacity: 0; transform: rotate(-75deg) scale(.65); }
+html.wms-dark .wms-auth-theme-btn .wms-theme-btn__moon { opacity: 0; transform: rotate(75deg) scale(.65); }
+html.wms-dark .wms-auth-theme-btn .wms-theme-btn__sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* Dark Mode for Auth Pages */
+html.wms-dark body.login.wms-auth { background: #020617 !important; color: #f1f5f9; }
+html.wms-dark .wms-auth-glow { background: radial-gradient(ellipse at center, rgba(var(--p-500-rgb), .22) 0%, rgba(var(--p-600-rgb), .07) 46%, rgba(var(--p-500-rgb), 0) 74%); }
+html.wms-dark .wms-auth-glow--b { background: radial-gradient(ellipse at center, rgba(30, 41, 59, .38) 0%, rgba(15, 23, 42, 0) 72%); }
+html.wms-dark .wms-auth-theme-btn { background: rgba(15, 23, 42, .88); border-color: #1e293b; color: #cbd5e1; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .55); }
+html.wms-dark .wms-auth-theme-btn:hover { background: #1e293b; border-color: rgba(var(--p-500-rgb), .45); color: #fcd34d; }
+html.wms-dark body.login.wms-auth #login h1 a,
+html.wms-dark .wms-brand-name { color: #ffffff; }
+html.wms-dark .wms-brand-sub { color: #94a3b8; }
+html.wms-dark .wms-brand-emblem.is-img { background: #0f172a; border-color: #334155; box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .6); }
+html.wms-dark .wms-auth-card { background: rgba(15, 23, 42, .92); border-color: #1e293b; box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 56px -22px rgba(0, 0, 0, .75); }
+html.wms-dark .wms-auth-tabs { background: #020617; }
+html.wms-dark .wms-auth-tab { color: #94a3b8; }
+html.wms-dark .wms-auth-tab:hover { color: #f8fafc; background: rgba(30, 41, 59, .65); }
+html.wms-dark .wms-auth-tab.is-active,
+html.wms-dark .wms-auth-tab.is-active:hover { background: #1e293b; color: var(--p-300); box-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+html.wms-dark .wms-auth-title { color: #ffffff; }
+html.wms-dark .wms-auth-desc { color: #94a3b8; }
+html.wms-dark body.login.wms-auth #login form label { color: #cbd5e1; }
+html.wms-dark body.login.wms-auth #login form input[type="text"],
+html.wms-dark body.login.wms-auth #login form input[type="email"],
+html.wms-dark body.login.wms-auth #login form input[type="password"] { background: #020617 !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+html.wms-dark body.login.wms-auth #login form input[type="text"]:hover,
+html.wms-dark body.login.wms-auth #login form input[type="email"]:hover,
+html.wms-dark body.login.wms-auth #login form input[type="password"]:hover { border-color: #475569 !important; }
+html.wms-dark body.login.wms-auth #login form input[type="text"]:focus,
+html.wms-dark body.login.wms-auth #login form input[type="email"]:focus,
+html.wms-dark body.login.wms-auth #login form input[type="password"]:focus { border-color: var(--p-500) !important; box-shadow: 0 0 0 3px rgba(var(--p-500-rgb), .24) !important; }
+html.wms-dark body.login.wms-auth .wp-pwd .wp-hide-pw { color: #94a3b8 !important; }
+html.wms-dark body.wms-auth .wp-pwd .wp-hide-pw:hover { background: #1e293b !important; color: var(--p-400) !important; }
+html.wms-dark body.login.wms-auth .forgetmenot label { color: #cbd5e1 !important; }
+html.wms-dark body.login.wms-auth input[type="checkbox"] { background-color: #1c2432 !important; border-color: #64748b !important; background-image: none !important; }
+html.wms-dark body.login.wms-auth input[type="checkbox"]:checked {
+	border-color: var(--p-600) !important; background-color: var(--p-600) !important; background-size: 14px !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+html.wms-dark body.login.wms-auth #login .button:not(.button-primary):not(.wp-hide-pw) { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+html.wms-dark body.login.wms-auth #login .button:not(.button-primary):not(.wp-hide-pw):hover { background: #334155 !important; border-color: #475569 !important; color: #ffffff !important; }
+html.wms-dark body.login.wms-auth .message,
+html.wms-dark body.login.wms-auth .notice { background: rgba(var(--p-900-rgb), .32) !important; border-color: rgba(var(--p-500-rgb), .40) !important; color: var(--p-200) !important; }
+html.wms-dark body.login.wms-auth #login_error,
+html.wms-dark body.login.wms-auth .notice-error { background: #4c0519 !important; border-color: #881337 !important; color: #fecdd3 !important; }
+html.wms-dark body.login.wms-auth .notice-success,
+html.wms-dark body.login.wms-auth .message.success { background: #022c22 !important; border-color: #064e3b !important; color: #a7f3d0 !important; }
+html.wms-dark body.login.wms-auth .indicator-hint,
+html.wms-dark body.login.wms-auth #reg_passmail { color: #94a3b8; }
+html.wms-dark .wms-login-overlay { background: rgba(2, 6, 23, .82); }
+html.wms-dark .wms-login-overlay__card { background: rgba(15, 23, 42, .96); border-color: #334155; box-shadow: 0 28px 60px -18px rgba(0, 0, 0, .8); }
+html.wms-dark .wms-login-overlay__card strong { color: #ffffff; }
+html.wms-dark .wms-login-overlay__card > span { color: #94a3b8; }
+html.wms-dark .wms-orb__bg { stroke: rgba(51, 65, 85, .75); }
+html.wms-dark .wms-orb__track { background: #1e293b; }
+
+/* Dark Mode for Numeric Image CAPTCHA Widget */
+html.wms-dark body.login.wms-auth #login form label.wms-captcha__label,
+html.wms-dark .wms-captcha__label { color: #cbd5e1; }
+html.wms-dark .wms-captcha__imgbox { border-color: #334155; background: #ffffff; }
+html.wms-dark .wms-captcha__refresh {
+	background: #0f172a;
+	border-color: #334155;
+	color: #94a3b8;
+}
+html.wms-dark .wms-captcha__refresh:hover {
+	background: #1e293b;
+	border-color: #475569;
+	color: #f8fafc;
+}
+html.wms-dark body.login.wms-auth #login form input[type="text"].wms-captcha__input,
+html.wms-dark .wms-captcha-field input.wms-captcha__input {
+	background: #020617 !important;
+	border-color: #334155 !important;
+	color: #f1f5f9 !important;
+}
+html.wms-dark body.login.wms-auth #login form input[type="text"].wms-captcha__input:hover,
+html.wms-dark .wms-captcha-field input.wms-captcha__input:hover { border-color: #475569 !important; }
+html.wms-dark body.login.wms-auth #login form input[type="text"].wms-captcha__input:focus,
+html.wms-dark .wms-captcha-field input.wms-captcha__input:focus {
+	border-color: var(--p-500, #3b82f6) !important;
+	box-shadow: 0 0 0 3px rgba(var(--p-500-rgb, 59, 130, 246), .24) !important;
+}
+html.wms-dark .wms-captcha__err { color: #fda4af; }
+html.wms-dark .wms-captcha__help { color: #94a3b8; }
